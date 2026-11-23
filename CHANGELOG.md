@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- Preserve separate report milestones and inline groups during local extraction, keep announcement paragraph boundaries, and stop unrelated homework/exam dates from inheriting report titles.
+- Preserve entered report times when switching milestone types and offer confirmation when an unspecified deadline gains an exact time. Refresh older extraction caches.
+
 ### Added
 - 課業加入報告類型，整合手動管理、類型篩選、今日報告與提醒；共用考試的課綱／公告及 syllabus 掃描，發表與書面繳交分別確認，保留組別與日期來源。
 - Add report coursework with separate presentation/submission milestones, shared exam scanning, confirmation, local Word and AI PDF reading, and existing E3 coursework conversion.
