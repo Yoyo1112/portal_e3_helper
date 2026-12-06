@@ -53,6 +53,7 @@
 				<string>E30600000000000000000001</string>
 				<string>E30700000000000000000001</string>
 				<string>CC23602046D296397BA1FB9C</string>
+				<string>02D16723047088BADE63E080</string>
 				<string>17A1020B8D7E2FF6D21EC27F</string>
 				<string>E99964FB564184FC4ADC97D7</string>
 				<string>067750890C01AD8ACC92263C</string>
@@ -182,6 +183,7 @@
 				<string>E30600000000000000000002</string>
 				<string>E30700000000000000000002</string>
 				<string>2B8A63C3200539813A780ABF</string>
+				<string>9CF1D3D0F26D1269E332EE29</string>
 				<string>B06BB90E77AC97798AA77AA0</string>
 				<string>31A058FECB248EBF7DCE18EC</string>
 				<string>70136CB4C252CDDE176D57AE</string>
@@ -388,7 +390,7 @@
 				<key>SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY</key>
 				<string>YES</string>
 				<key>MARKETING_VERSION</key>
-				<string>3.0.1</string>
+				<string>3.0.2</string>
 				<key>INFOPLIST_FILE</key>
 				<string>NYCU E3 Helper iOS Extension/Info.plist</string>
 				<key>SKIP_INSTALL</key>
@@ -603,7 +605,7 @@
 				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad</key>
 				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
 				<key>MARKETING_VERSION</key>
-				<string>3.0.1</string>
+				<string>3.0.2</string>
 				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
 				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
 				<key>CURRENT_PROJECT_VERSION</key>
@@ -694,7 +696,7 @@
 				<key>SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY</key>
 				<string>YES</string>
 				<key>MARKETING_VERSION</key>
-				<string>3.0.1</string>
+				<string>3.0.2</string>
 				<key>INFOPLIST_FILE</key>
 				<string>NYCU E3 Helper iOS Extension/Info.plist</string>
 				<key>SKIP_INSTALL</key>
@@ -950,7 +952,7 @@
 				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad</key>
 				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
 				<key>MARKETING_VERSION</key>
-				<string>3.0.1</string>
+				<string>3.0.2</string>
 				<key>INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone</key>
 				<string>UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight</string>
 				<key>CURRENT_PROJECT_VERSION</key>
@@ -1380,6 +1382,24 @@
 			<string>PBXBuildFile</string>
 			<key>fileRef</key>
 			<string>2B8A63C3200539813A780ABF</string>
+		</dict>
+		<key>9CF1D3D0F26D1269E332EE29</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>Resources/calendar-export.js</string>
+			<key>name</key>
+			<string>calendar-export.js</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>02D16723047088BADE63E080</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>fileRef</key>
+			<string>9CF1D3D0F26D1269E332EE29</string>
 		</dict>
 		<key>B06BB90E77AC97798AA77AA0</key>
 		<dict>

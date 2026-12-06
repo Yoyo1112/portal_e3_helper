@@ -148,3 +148,7 @@ The first announcement/message snapshot is a baseline. Daily mode delivers pendi
 ### Floating button on all websites (Chrome 96+)
 
 Off by default. Go to More → Settings → Open website display settings, then enable “Show the floating button on all websites” on the extension options page. This switch saves immediately and requests optional HTTP/HTTPS site access when first enabled. Declining access leaves it off. Google and other ordinary websites can then show the sidebar with cached assignments and due-date countdowns, without automatically opening E3. Updating assignments still requires E3 login and sync. Other sites receive only a CSS-isolated 46px launcher. Clicking creates an extension-origin iframe; coursework and API keys stay outside the host page DOM. Turning the option off destroys the launcher and private frame, stops future injection, and revokes broad optional host access; the default campus sites remain available. Chrome internal pages and the Chrome Web Store are restricted.
+
+
+### Calendar export (3.0.2)
+Use Add to Google Calendar or Download .ics on saved coursework and exam/report suggestions. Save the Google Calendar draft manually, or import the ICS file into Apple Calendar or Outlook. Changes do not sync automatically. Originally implemented upstream by NYCU-Chung. See [calendar export](docs/features/calendar-export.md).

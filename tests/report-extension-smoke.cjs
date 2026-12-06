@@ -52,6 +52,16 @@ const path = require('node:path');
     const presentation = suggestions.reportSuggestions.find(s => s.reportType === 'presentation');
     const submission = suggestions.reportSuggestions.find(s => s.reportType === 'submission');
     const card = (p, s, panel=coursework) => p.locator(`${panel} [data-exam-suggestion]`).filter({ has: p.locator(`[data-exam-action="accept"]`) }).filter({ hasText: s.reportType === 'submission' ? 'Submission' : 'Presentation' });
+    // Calendar actions use the selected suggestion and never save to Google automatically.
+    const draftPagePromise = context.waitForEvent('page');
+    await card(page, presentation).locator('[data-calendar-action="google"]').click();
+    const draftPage = await draftPagePromise;
+    await draftPage.waitForURL('https://calendar.google.com/**');
+    const draftUrl = new URL(draftPage.url());
+    assert.equal(draftUrl.origin, 'https://calendar.google.com');
+    assert.equal(draftUrl.searchParams.get('action'), 'TEMPLATE');
+    assert.match(draftUrl.searchParams.get('text'), /report/i);
+    await draftPage.close();
     // Accept on both tabs while a separate coursework patch is being saved.
     await Promise.all([card(page, presentation).getByRole('button', { name: 'Convert to report', exact: true }).click(),
       card(pages[1], submission).getByRole('button', { name: 'Add report', exact: true }).click(),
@@ -67,6 +77,16 @@ const path = require('node:path');
     for (const p of pages) await p.locator(`${coursework} [data-exam-suggestion^="report:"]`).waitFor({ state: 'detached' });
     await page.locator('[data-kind-filter="report"]').click();
     await page.waitForFunction(() => document.querySelectorAll('.e3-helper-assignment-item').length === 2);
+    // Saved coursework downloads a valid all-day ICS from the actual content-script button.
+    const exportRow = page.locator(`[data-calendar-event-id="42"]`);
+    const [calendarDownload] = await Promise.all([
+      page.waitForEvent('download'), exportRow.locator('[data-calendar-action="ics"]').click()
+    ]);
+    assert.match(calendarDownload.suggestedFilename(), /\.ics$/);
+    const calendarText = fs.readFileSync(await calendarDownload.path(), 'utf8');
+    assert.match(calendarText, /BEGIN:VCALENDAR/);
+    assert.match(calendarText, /DTSTART;VALUE=DATE:/);
+    assert.match(calendarText, /SUMMARY:/);
     // Rename a date-only report without changing its timing metadata.
     const report = accepted.assignments.find(a => a.reportType === 'submission');
     await page.locator(`.e3-helper-edit-assignment[data-event-id="${report.eventId}"]`).click();
