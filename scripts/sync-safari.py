@@ -9,11 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / 'safari/NYCU E3 Helper'
-FILES = ['background.js', 'content.js', 'i18n.js', 'desktop-notifications.js', 'notification-api.js', 'notification-engine.js', 'exam-detection.js', 'report-detection.js',
+FILES = ['background.js', 'content.js', 'i18n.js', 'desktop-notifications.js', 'notification-api.js', 'notification-engine.js', 'exam-detection.js', 'report-detection.js', 'calendar-export.js',
          'notification-settings.js', 'notification-settings.html',
          'notification-settings.css', 'jszip.min.js', '128.png', '_locales', 'CHANGELOG.md']
 
-RESOURCE_SCRIPTS = ['report-detection.js']
+RESOURCE_SCRIPTS = ['report-detection.js', 'calendar-export.js']
 
 def resource_ids(name):
     return tuple(hashlib.sha256(f'e3-resource:{kind}:{name}'.encode()).hexdigest()[:24].upper()

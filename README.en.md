@@ -144,3 +144,7 @@ Open **More → Settings → Configure notifications and reminders**, or open th
 Changes require **Save settings**. A summary and save status appear below the form. **Test notification** checks desktop delivery. Safari uses its native macOS bridge for desktop notifications and requests system authorization when saving enabled settings or testing. Browsers without either notification service keep sidebar alerts available.
 
 The first announcement/message snapshot is a baseline. Daily mode delivers pending events separately at the next selected local time, skipping expired deadline reminders. Processing runs every minute while the browser is open; sleep may delay notifications. New events depend on E3 sync and login. Settings are stored locally. The queue holds up to 200 events and retains the last 2,000 processed IDs for deduplication.
+
+
+### Calendar export (3.0.2)
+Use Add to Google Calendar or Download .ics on saved coursework and exam/report suggestions. Save the Google Calendar draft manually, or import the ICS file into Apple Calendar or Outlook. Changes do not sync automatically. Originally implemented upstream by NYCU-Chung. See [calendar export](docs/features/calendar-export.md).

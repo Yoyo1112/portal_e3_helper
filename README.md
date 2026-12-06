@@ -283,3 +283,7 @@ gh release create v<版本> dist/nycu-e3-helper-<版本>.zip --target main --tit
 ## 授權
 
 MIT License
+
+
+### 行事曆匯出（3.0.2）
+在課業卡片或考試／報告建議上按「加入 Google 行事曆」或「下載 .ics」。Google 日曆需自行按「儲存」；.ics 可匯入 Apple Calendar、Outlook。事件改期不會自動同步。功能原作者為上游 NYCU-Chung。詳見 [行事曆匯出](docs/features/calendar-export.md)。
